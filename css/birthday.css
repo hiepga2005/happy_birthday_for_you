@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+
+.birthday {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5vh;
+    visibility: hidden;
+    font-family: 'Baloo 2', cursive;
+    color: #2b2b3a
+}
+
+.birthday.show {
+    visibility: visible
+}
+
+/* Chữ Happy Birthday */
+.bd-title {
+    text-align: center;
+    opacity: 0
+}
+
+.show .bd-title {
+    animation: pop .9s .4s both cubic-bezier(.3, 1.6, .5, 1)
+}
+
+.bd-title h2 {
+    font-size: clamp(48px, 15vw, 84px);
+    line-height: .95;
+    font-weight: 800;
+    -webkit-text-stroke: 6px #2b2b3a;
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 #2b2b3a
+}
+
+.happy,
+.bday {
+    display: block
+}
+
+.happy {
+    color: #fff;
+    position: relative
+}
+
+.bday {
+    color: #ffd91a
+}
+
+/* Mũ sinh nhật */
+.happy b {
+    position: absolute;
+    top: -.25em;
+    right: -.1em;
+    width: .55em;
+    height: .7em;
+    background: radial-gradient(#fff 15%, transparent 18%) 0 0/10px 10px #f27ba5;
+    clip-path: polygon(50% 0, 100% 100%, 0 85%);
+    transform: rotate(28deg)
+}
+
+.pill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    width: 220px;
+    margin: 14px auto 0;
+    padding: 2px 16px;
+    background: #ffd91a;
+    border: 2px solid #2b2b3a;
+    border-radius: 99px;
+    font-weight: 700
+}
+
+/* Khung ảnh tròn và bóng bay */
+.bd-person {
+    position: relative;
+    width: min(62vw, 300px, 38vh);
+    transform: translateY(100vh)
+}
+
+.show .bd-person {
+    animation: rise 1.4s 1s both cubic-bezier(.2, .8, .3, 1)
+}
+
+.circle {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #2b2b3a;
+    background: #fff
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
+}
+
+.bd-person .pill {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: -12px
+}
+
+.balloons {
+    position: absolute;
+    top: 0;
+    width: 45%;
+    height: 70%;
+    animation: sway 3s ease-in-out infinite alternate
+}
+
+.balloons.left {
+    left: -22%
+}
+
+.balloons.right {
+    right: -22%;
+    animation-delay: -1.5s
+}
+
+.balloons i {
+    position: absolute;
+    width: 55%;
+    aspect-ratio: .82;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff9, transparent 25%), var(--c)
+}
+
+.balloons i::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 90%;
+    background: #8886
+}
+
+.balloons i:nth-child(1) {
+    --c: #e8434f;
+    left: 15%;
+    top: 0
+}
+
+.balloons i:nth-child(2) {
+    --c: #2bb3e0;
+    left: 48%;
+    top: 10%
+}
+
+.balloons i:nth-child(3) {
+    --c: #178fb5;
+    left: 0;
+    top: 28%
+}
+
+.balloons i:nth-child(4) {
+    --c: #f7ad28;
+    left: 35%;
+    top: 38%
+}
+
+/* Màn hình ngang: chữ bên trái, ảnh bên phải */
+@media (orientation:landscape) {
+    .birthday {
+        flex-direction: row;
+        gap: 14vw
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(.3)
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(0)
+    }
+}
+
+@keyframes sway {
+    from {
+        transform: translateY(0) rotate(-4deg)
+    }
+
+    to {
+        transform: translateY(-12px) rotate(4deg)
+    }
+}
+
+.show .bd-person {
+    transform: none;
+    animation: fadeIn 1.5s 1s both
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}

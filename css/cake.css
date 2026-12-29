@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+.next-btn,
+.blow {
+    border: 0;
+    border-radius: 99px;
+    padding: 12px 26px;
+    background: #e8628a;
+    color: #fff;
+    font: 700 16px 'Baloo 2', sans-serif;
+    box-shadow: 0 6px 18px #c2416a66;
+    cursor: pointer
+}
+
+.next-btn {
+    position: absolute;
+    bottom: 4vh;
+    left: 50%;
+    translate: -50% 0;
+    opacity: 0;
+    white-space: nowrap
+}
+
+.show .next-btn {
+    animation: appear .6s 3s forwards, beat 1.2s 3.6s infinite
+}
+
+.cake-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    text-align: center;
+    color: #8c2f55;
+    font-family: Pacifico, cursive
+}
+
+.cake-scene.show {
+    visibility: visible
+}
+
+.cake-scene h2 {
+    font-size: clamp(36px, 11vw, 64px);
+    font-weight: 400;
+    margin: 24px 0 0;
+    text-shadow: 0 3px 0 #fff
+}
+
+.who {
+    font-size: 20px;
+    margin: 4px 16px 20px
+}
+
+.show h2,
+.show .who,
+.show .blow {
+    animation: appear .8s 1.4s both
+}
+
+/* Bánh chồi lên từ dưới */
+.cake {
+    width: min(240px, 66vw);
+    transform: translateY(100vh);
+    filter: drop-shadow(0 14px 16px #a0507040)
+}
+
+.show .cake {
+    animation: cakeUp 1.4s .2s forwards cubic-bezier(.25, 1.5, .5, 1)
+}
+
+.tier {
+    position: relative;
+    margin: 0 auto;
+    border-radius: 14px 14px 8px 8px;
+    background: repeating-linear-gradient(#f9bdd0 0 18px, #e8789c 18px 28px)
+}
+
+/* Kem chảy */
+.tier::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30px;
+    border-radius: 14px 14px 0 0;
+    background: radial-gradient(circle at 50% 55%, #fff8ee 11px, transparent 12px) 0 4px/24px 30px, linear-gradient(#fff8ee 60%, transparent 60%)
+}
+
+.tier.top {
+    width: 68%;
+    height: 64px
+}
+
+.tier.bottom {
+    height: 86px
+}
+
+.plate {
+    width: 112%;
+    margin-left: -6%;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #d9cbe6)
+}
+
+/* Nến và lửa */
+.candles {
+    display: flex;
+    justify-content: center;
+    gap: 26px
+}
+
+.candles i {
+    position: relative;
+    width: 9px;
+    height: 42px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(45deg, #fff 0 5px, #7fb2ff 5px 10px)
+}
+
+.candles i::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: -4px;
+    width: 17px;
+    height: 26px;
+    border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 70%, #fff 10%, #ffd33d 40%, #ff7a1a);
+    box-shadow: 0 0 24px 8px #ffb52e88;
+    transform-origin: bottom;
+    animation: flame .35s infinite alternate
+}
+
+.candles i:nth-child(2)::before {
+    animation-delay: -.2s
+}
+
+/* Sau khi thổi: lửa thành khói */
+.blown .candles i::before {
+    left: 0;
+    background: #9996;
+    box-shadow: none;
+    filter: blur(4px);
+    animation: smoke 2.2s forwards
+}
+
+.cake-scene b {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    pointer-events: none
+}
+
+@keyframes cakeUp {
+    to {
+        transform: translateY(0)
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes beat {
+    50% {
+        scale: 1.08
+    }
+}
+
+@keyframes flame {
+    from {
+        transform: scale(1) rotate(-4deg)
+    }
+
+    to {
+        transform: scale(.85, 1.15) rotate(4deg)
+    }
+}
+
+@keyframes smoke {
+    to {
+        transform: translateY(-70px) scale(2.2);
+        opacity: 0
+    }
+}
