@@ -63,8 +63,8 @@
     audio.volume = 0;
     let current = 0;
 
-    const TARGET_VOLUME = 0.6; // Âm lượng tối đa (60%)
-    const FADE_DURATION = 5000; // Thời gian tăng âm lượng (5 giây)
+    const TARGET_VOLUME = 0.3; // Âm lượng tối đa (30%)
+    const FADE_DURATION = 6000; // Thời gian tăng âm lượng (6 giây)
 
     let fadeTimer = null;
 
